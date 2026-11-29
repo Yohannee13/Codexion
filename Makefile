@@ -5,9 +5,11 @@ INC = -Iinclude
 SRC_DIR = src
 OBJ_DIR = obj
 
-SRCS =
+SRCS = main.c \
+       parsing.c \
+	   errors.c
 
-OBJS = $(addprefix $(OBJ_DIR)/, $(SRC
+OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 
 DEPS = $(OBJS:.o=.d)
 
@@ -16,7 +18,7 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/.c
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p obj/
 	$(CC) $(CFLAGS) $(INC) -MMD -MP -c $< -o $@
 

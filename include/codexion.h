@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:18:23 by yoandria          #+#    #+#             */
-/*   Updated: 2026/11/29 17:46:18 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/11/29 22:52:33 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,8 +88,8 @@ struct s_sim
 	int				n_coders_started;
 }
 
-int parse_args(int argc, char **argv, t_params);
-int	print_error(const char *msg);
-int print_usage(void);
+int parse_args(int argc, char **argv, t_params *params);
+void	print_error(const char *msg);
+void print_usage(void);
 
 #endif

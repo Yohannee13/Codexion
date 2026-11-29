@@ -1,0 +1,95 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   codexion.h                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/29 17:18:23 by yoandria          #+#    #+#             */
+/*   Updated: 2026/11/29 17:46:18 by yoandria         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef CODEXION_H
+# define CODEXION_H
+
+# include <limits.h>
+# include <pthread.h>
+# include <stdio.h>
+# include <string.h>
+
+typedef enum e_sched
+{
+	SCH_FIFO,
+	SCH_EDF
+}	t_sched;
+
+typedef struct s_params
+{
+	int		n_coders;
+	int		burnout_ms;
+	int		compile_ms;
+	int		debug_ms;
+	int		refactor_ms;
+	int		n_compiles_required;
+	int		cooldown_ms;
+	t_sched	scheduler;
+}	t_params;
+
+typedef struct s_request
+{
+	long long	key;
+	int			coder_id;
+}	t_request;
+
+typedef struct s_heap
+{
+	t_request	*data;
+	int			size;
+	int			capacity;
+}	t_heap;
+
+typedef struct s_dongle
+{
+	pthread_mutex_t	mtx;
+	int				held;
+	long long		available_at;
+	t_heap			queue;
+}	t_dongle;
+
+typedef struct s_sim	t_sim;
+
+typedef struct s_coder
+{
+	int				id;
+	int				left;
+	int				right;
+	pthread_t		thread;
+	pthread_mutex_t mtx;
+	pthread_cond_t	cond;
+	long long		last_compile_start;
+	int				compile_count;
+	long long		wake_seq;
+	t_sim			*sim;
+}	t_coder;
+
+struct s_sim
+{
+	t_params		params;
+	long long		start_time;
+	pthread_mutex_t	log_mtx;
+	int				stop;
+	t_coder			*coders;
+	t_dongle		*dongles;
+	pthread_t		monitor;
+	int				log_init;
+	int				n_coders_init;
+	int				n_dongles_init;
+	int				n_coders_started;
+}
+
+int parse_args(int argc, char **argv, t_params);
+int	print_error(const char *msg);
+int print_usage(void);
+
+#endif

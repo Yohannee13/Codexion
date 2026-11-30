@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:18:23 by yoandria          #+#    #+#             */
-/*   Updated: 2026/11/29 22:52:33 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/11/30 12:36:42 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,10 @@
 # include <pthread.h>
 # include <stdio.h>
 # include <string.h>
+# include <sys/time.h>
+# include <unistd.h>
+
+# define SLICE_US 1000
 
 typedef enum e_sched
 {
@@ -88,8 +92,15 @@ struct s_sim
 	int				n_coders_started;
 }
 
-int parse_args(int argc, char **argv, t_params *params);
-void	print_error(const char *msg);
-void print_usage(void);
+int			parse_args(int argc, char **argv, t_params *params);
+void		print_error(const char *msg);
+void		print_usage(void);
+
+long long	now_us(void);
+long long	elapsed_ms(long long start_us);
+int			sleep_until(t_sim *sim, long long target_us);
+
+int			is_stopped(t_sim *sim);
+void		log_event(t_sim *sim, int id, const char *msg);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:18:23 by yoandria          #+#    #+#             */
-/*   Updated: 2026/11/30 14:41:01 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/11/30 20:21:53 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,8 @@ typedef struct s_coder
 	int					id;
 	int					left;
 	int					right;
+	int					first;
+	int					second;
 	pthread_t			thread;
 	pthread_mutex_t		mtx;
 	pthread_cond_t		cond;

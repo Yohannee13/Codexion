@@ -7,7 +7,9 @@ OBJ_DIR = obj
 
 SRCS = main.c \
        parsing.c \
-	   errors.c
+	   errors.c \
+	   time_utils.c \
+	   log.c
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 

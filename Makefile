@@ -9,7 +9,9 @@ SRCS = main.c \
        parsing.c \
 	   errors.c \
 	   time_utils.c \
-	   log.c
+	   log.c \
+	   heap.c \
+	   heap_utils.c
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 

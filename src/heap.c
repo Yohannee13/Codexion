@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:00:22 by yoandria          #+#    #+#             */
-/*   Updated: 2026/11/30 14:38:27 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/11/30 14:41:47 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int	heap_pop(t_heap *h, t_request *out)
 	return (0);
 }
 
-int	heap_peek(t_heap *h, t_request *out)
+int	heap_peek(const t_heap *h, t_request *out)
 {
 	if (h->size == 0)
 		return (-1);

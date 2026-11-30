@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:24:53 by yoandria          #+#    #+#             */
-/*   Updated: 2026/11/30 12:31:45 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/11/30 12:42:50 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int	sleep_until(t_sim *sim, long long target_us)
 	while (1)
 	{
 		if (is_stopped(sim))
-			return (-1);
+			return (1);
 		remaining = target_us - now_us();
 		if (remaining <= 0)
 			return (0);

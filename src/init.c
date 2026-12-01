@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 20:01:06 by yoandria          #+#    #+#             */
-/*   Updated: 2026/11/30 20:45:11 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:46:47 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ static int	init_one_coder(t_sim *sim, int i)
 		return (-1);
 	if (pthread_cond_init(&c->cond, NULL) != 0)
 	{
-		pthread_cond_destroy(&c->cond);
+		pthread_mutex_destroy(&c->mtx);
 		return (-1);
 	}
 	return (0);
@@ -101,7 +101,7 @@ int	sim_init(t_sim *sim)
 		return (-1);
 	sim->log_init = 1;
 	sim->start_time = now_us();
-	if (init_dongles(sim) != 0 || init_coders(sim))
+	if (init_dongles(sim) != 0 || init_coders(sim) != 0)
 	{
 		sim_cleanup(sim);
 		return (-1);

@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:41:03 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/02 11:13:16 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:03:36 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,6 +97,6 @@ void	dongle_release(t_sim *sim, t_coder *c)
 	pthread_mutex_unlock(&c->mtx);
 	if (n == 1)
 		return ;
-	wake_neighbour(sim, (c->id - 1 + n) % n);
-	wake_neighbour(sim, (c->id + 1) % n);
+	wake_neighbour(sim, (c->id - 2 + n) % n);
+	wake_neighbour(sim, c->id % n);
 }

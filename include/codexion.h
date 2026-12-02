@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:18:23 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/02 10:50:30 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:27:41 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,6 +112,9 @@ int						heap_pop(t_heap *h, t_request *out);
 int						heap_peek(const t_heap *h, t_request *out);
 void					sift_up(t_heap *h, int i);
 void					sift_down(t_heap *h, int i);
+
+int						sim_init(t_sim *sim);
+void					sim_cleanup(t_sim *sim);
 
 int						dongle_acquire(t_sim *sim, t_coder *c);
 void					dongle_release(t_sim *sim, t_coder *c);

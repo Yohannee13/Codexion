@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:41:03 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/01 21:20:26 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:13:16 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,4 +54,49 @@ static void	take_both(t_sim *sim, t_coder *c)
 		heap_pop(&sim->dongles[c->second].queue, &dummy);
 		sim->dongles[c->second].held = = 1;
 	}
+}
+
+int	dongle_acquire(t_sim *sim, t_coder *c)
+{
+	long long	snap;
+	long long	limit;
+	long long	now;
+
+	if (enqueue(sim, c) != 0)
+		return (-1);
+	while (!is_stopped(sim))
+	{
+		snap = take_snapshot(c);
+		pair_lock(sim, c->first, c->second);
+		now = now_us();
+		if (can_take(sim, c, now))
+		{
+			take_both(sim, c);
+			pair_unlock(sim, c->first, c->second);
+			return (0);
+		}
+		limit = wait_limit(sim, c, now);
+		pair_unlock(sim, c->first, c->second);
+		wait_wake(c, snap, limit);
+	}
+	return (1);
+}
+
+void	dongle_release(t_sim *sim, t_coder *c)
+{
+	long long	until;
+	int			n;
+
+	n = sim->params.n_coders;
+	until = now_us() + sim->params.cooldown_ms * 1000;
+	pthread_mutex_lock(&c->mtx);
+	sim->dongles[c->first].held = 0;
+	sim->dongles[c->first].available_at = until;
+	sim->dongles[c->second].held = 0;
+	sim->dongles[c->second].available_at = until;
+	pthread_mutex_unlock(&c->mtx);
+	if (n == 1)
+		return ;
+	wake_neighbour(sim, (c->id - 1 + n) % n);
+	wake_neighbour(sim, (c->id + 1) % n);
 }

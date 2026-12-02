@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:51:15 by yoandria          #+#    #+#             */
-/*   Updated: 2026/11/29 23:05:41 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:19:16 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ int	parse_args(int argc, char **argv, t_params *params)
 		error_msg = "coders, burnout and compiles must be >= 1";
 	if (parse_scheduler(argv[8], &params->scheduler) != 0)
 		error_msg = "scheduler must be exactly fifo or edf";
-	if (!error_msg)
+	if (error_msg)
 	{
 		print_error(error_msg);
 		return (-1);

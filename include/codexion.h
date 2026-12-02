@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:18:23 by yoandria          #+#    #+#             */
-/*   Updated: 2026/11/30 20:21:53 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:50:30 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,5 +112,15 @@ int						heap_pop(t_heap *h, t_request *out);
 int						heap_peek(const t_heap *h, t_request *out);
 void					sift_up(t_heap *h, int i);
 void					sift_down(t_heap *h, int i);
+
+int						dongle_acquire(t_sim *sim, t_coder *c);
+void					dongle_release(t_sim *sim, t_coder *c);
+void					pair_lock(t_sim *sim, int first, int second);
+void					pair_unlock(t_sim *sim, int first, int second);
+int						can_take(t_sim *sim, t_coder *c, long long now);
+long long				wait_limit(t_sim *sim, t_coder *c, long long now);
+long long				take_snapshot(t_coder *c);
+void					wait_wake(t_coder *c, long long snap, long long limit);
+void					wake_neighbour(t_sim *sim, int id);
 
 #endif

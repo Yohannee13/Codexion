@@ -11,7 +11,10 @@ SRCS = main.c \
 	   time_utils.c \
 	   log.c \
 	   heap.c \
-	   heap_utils.c
+	   heap_utils.c \
+	   dongle.c \
+	   dongle_utils.c \
+	   dongle_wait.c
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 

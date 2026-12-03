@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:18:23 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/02 12:14:16 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/04 00:23:53 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,7 @@ struct					s_sim
 	long long			start_time;
 	pthread_mutex_t		log_mtx;
 	int					stop;
+	int					go;
 	t_coder				*coders;
 	t_dongle			*dongles;
 	pthread_t			monitor;

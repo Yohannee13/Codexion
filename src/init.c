@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 20:01:06 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/01 19:46:47 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/04 00:24:11 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,7 @@ static int	init_coders(t_sim *sim)
 int	sim_init(t_sim *sim)
 {
 	sim->stop = 0;
+	sim->go = 0;
 	sim->coders = NULL;
 	sim->dongles = NULL;
 	sim->log_init = 0;

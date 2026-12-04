@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 00:29:33 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/04 13:26:46 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:33:17 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,8 @@ void	*coder_routine(void *arg)
 	void	*ret;
 
 	c = (t_coder *)arg;
+	if (wait_start(c->sim) != 0)
+		return (NULL);
 	if (c->sim->params.n_coders == 1)
 	{
 		ret = solo_routine(c);

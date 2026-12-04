@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:18:23 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/04 00:23:53 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:32:49 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,5 +128,9 @@ long long				wait_limit(t_sim *sim, t_coder *c, long long now);
 long long				take_snapshot(t_coder *c);
 void					wait_wake(t_coder *c, long long snap, long long limit);
 void					wake_neighbour(t_sim *sim, int id);
+
+void					*coder_routine(void *arg);
+int						wait_start(t_sim *sim);
+
 
 #endif

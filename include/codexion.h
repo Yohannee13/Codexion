@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:18:23 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/04 13:32:49 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:55:52 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,8 @@ long long				elapsed_ms(long long start_us);
 int						sleep_until(t_sim *sim, long long target_us);
 
 int						is_stopped(t_sim *sim);
-void					log_event(t_sim *sim, int id, const char *msg);
+void					set_stop(t_sim *sim) void log_event(t_sim *sim, int id,
+							const char *msg);
 
 int						heap_init(t_heap *h, int capacity);
 void					heap_destroy(t_heap *h);
@@ -131,6 +132,7 @@ void					wake_neighbour(t_sim *sim, int id);
 
 void					*coder_routine(void *arg);
 int						wait_start(t_sim *sim);
-
+void					open_gate(t_sim *sim);
+int						run_simulation(t_sim *sim);
 
 #endif

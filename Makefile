@@ -14,7 +14,10 @@ SRCS = main.c \
 	   heap_utils.c \
 	   dongle.c \
 	   dongle_utils.c \
-	   dongle_wait.c
+	   dongle_wait.c \
+	   coder.c \
+	   gate.c \
+	   run.c
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 

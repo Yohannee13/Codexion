@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:18:23 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/04 15:26:39 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:51:00 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,14 +95,14 @@ struct					s_sim
 	int					n_coders_init;
 	int					n_dongles_init;
 	int					n_coders_started;
-}
+};
 
 typedef struct s_scan
 {
-	long long	late_last;
-	int			all_done;
-	int			late;
-}						t_scan
+	long long			late_last;
+	int					all_done;
+	int					late;
+}						t_scan;
 
 int						parse_args(int argc, char **argv, t_params *params);
 void					print_error(const char *msg);
@@ -113,8 +113,9 @@ long long				elapsed_ms(long long start_us);
 int						sleep_until(t_sim *sim, long long target_us);
 
 int						is_stopped(t_sim *sim);
-void					set_stop(t_sim *sim) void log_event(t_sim *sim, int id,
-							const char *msg);
+void					set_stop(t_sim *sim);
+void					log_event(t_sim *sim, int id, const char *msg);
+void					log_burnout(t_sim *sim, int id);
 
 int						heap_init(t_heap *h, int capacity);
 void					heap_destroy(t_heap *h);
@@ -141,5 +142,7 @@ void					*coder_routine(void *arg);
 int						wait_start(t_sim *sim);
 void					open_gate(t_sim *sim);
 int						run_simulation(t_sim *sim);
+
+void					*monitor_routine(void *arg);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:19:50 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/04 00:25:47 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:31:22 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	is_stopped(t_sim *sim)
 {
-	int stopped;
+	int	stopped;
 
 	pthread_mutex_lock(&sim->log_mtx);
 	stopped = sim->stop;
@@ -32,7 +32,18 @@ void	set_stop(t_sim *sim)
 void	log_event(t_sim *sim, int id, const char *msg)
 {
 	pthread_mutex_lock(&sim->log_mtx);
-	if (sim->stop ==0)
+	if (sim->stop == 0)
 		printf("%lld %d %s\n", elapsed_ms(sim->start_time), id, msg);
+	pthread_mutex_unlock(&sim->log_mtx);
+}
+
+void	log_burnout(t_sim *sim, int id)
+{
+	pthread_mutex_lock(&sim->log_mtx);
+	if (sim->stop == 0)
+	{
+		sim->stop = 1;
+		printf("%lld %d burned out\n", elapsed_ms(sim->start_time), id);
+	}
 	pthread_mutex_unlock(&sim->log_mtx);
 }

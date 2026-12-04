@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:18:23 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/04 13:55:52 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:26:39 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,6 +96,13 @@ struct					s_sim
 	int					n_dongles_init;
 	int					n_coders_started;
 }
+
+typedef struct s_scan
+{
+	long long	late_last;
+	int			all_done;
+	int			late;
+}						t_scan
 
 int						parse_args(int argc, char **argv, t_params *params);
 void					print_error(const char *msg);

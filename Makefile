@@ -17,6 +17,7 @@ SRCS = main.c \
 	   heap_utils.c \
 	   init.c \
 	   log.c \
+	   monitor.c \
        parsing.c \
 	   run.c \
 	   time_utils.c \

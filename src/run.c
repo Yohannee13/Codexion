@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 13:41:44 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/04 13:54:57 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/04 14:03:38 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,7 @@ int	run_simulation(t_sim *sim)
 {
 	if (start_coders(sim) != 0)
 	{
+		set_stop(sim);
 		join_coders(sim);
 		return (-1);
 	}

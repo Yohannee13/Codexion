@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:25:06 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/04 15:50:22 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:57:41 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,5 +65,28 @@ static void	wake_all(t_sim *sim)
 
 void	*monitor_routine(void *arg)
 {
+	t_sim	*sim;
+	t_scan	s;
 
+	sim = (t_sim *)arg;
+	if (wait_start(sim) != 0)
+		return (NULL);
+	while (!is_stopped(sim))
+	{
+		scan_all(sim, &s);
+		if (s.all_done)
+		{
+			set_stop(sim);
+			wake_all(sim);
+			return (NULL);
+		}
+		if (s.late >= 0)
+		{
+			log_burnout(sim, s.late + 1);
+			wake_all(sim);
+			return (NULL);
+		}
+		usleep(SLICE_US);
+	}
+	return (NULL);
 }

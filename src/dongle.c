@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:41:03 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/05 14:43:34 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/05 15:32:38 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,14 +37,10 @@ static int	enqueue(t_sim *sim, t_coder *c)
 		req.key = now_us();
 	req.coder_id = c->id;
 	ret = heap_push(&sim->dongles[c->first].queue, req);
-	if (ret != 0)
-		return (-1);
-	if (c->first != c->second)
+	if (ret == 0 && c->first != c->second)
 		ret = heap_push(&sim->dongles[c->second].queue, req);
-	if (ret != 0)
-		return (-1);
 	pair_unlock(sim, c->first, c->second);
-	return (0);
+	return (ret);
 }
 
 static void	take_both(t_sim *sim, t_coder *c)
@@ -92,8 +88,8 @@ void	dongle_release(t_sim *sim, t_coder *c)
 	int			n;
 
 	n = sim->params.n_coders;
-	until = now_us() + (long long)sim->params.cooldown_ms * 1000;
 	pair_lock(sim, c->first, c->second);
+	until = now_us() + (long long)sim->params.cooldown_ms * 1000;
 	sim->dongles[c->first].held = 0;
 	sim->dongles[c->first].available_at = until;
 	sim->dongles[c->second].held = 0;

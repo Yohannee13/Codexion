@@ -6,15 +6,15 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:41:03 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/05 12:16:51 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:29:15 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-static int	edf_key(t_coder *c)
+static long long	edf_key(t_coder *c)
 {
-	int	key;
+	long long	key;
 
 	pthread_mutex_lock(&c->mtx);
 	key = c->last_compile_start;
@@ -89,12 +89,12 @@ void	dongle_release(t_sim *sim, t_coder *c)
 
 	n = sim->params.n_coders;
 	until = now_us() + sim->params.cooldown_ms * 1000;
-	pthread_mutex_lock(&c->mtx);
+	pair_lock(sim, c->first, c->second);
 	sim->dongles[c->first].held = 0;
 	sim->dongles[c->first].available_at = until;
 	sim->dongles[c->second].held = 0;
 	sim->dongles[c->second].available_at = until;
-	pthread_mutex_unlock(&c->mtx);
+	pair_unlock(sim, c->first, c->second);
 	if (n == 1)
 		return ;
 	wake_neighbour(sim, (c->id - 2 + n) % n);

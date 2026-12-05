@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 13:29:00 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/04 13:38:48 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:23:21 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,11 +42,11 @@ void	open_gate(t_sim *sim)
 	{
 		pthread_mutex_lock(&sim->coders[i].mtx);
 		sim->coders[i].last_compile_start = start;
-		pthread_mutex_lock(&sim->coders[i].mtx);
+		pthread_mutex_unlock(&sim->coders[i].mtx);
 		i++;
 	}
 	pthread_mutex_lock(&sim->log_mtx);
 	sim->start_time = start;
 	sim->go = 1;
-	pthread_mutex_lock(&sim->log_mtx);
+	pthread_mutex_unlock(&sim->log_mtx);
 }

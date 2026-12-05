@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:51:15 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/02 11:19:16 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:23:46 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ int	parse_args(int argc, char **argv, t_params *params)
 		return (-1);
 	}
 	memset(params, 0, sizeof(t_params));
-	error_msg = "";
+	error_msg = NULL;
 	if (parse_numbers(argv, params) != 0)
 		error_msg = "invalid number (digits only, fits in int)";
 	if (check_ranges(params) != 0)

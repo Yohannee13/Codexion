@@ -74,12 +74,13 @@ With a single coder there is a single dongle, so the coder takes it, prints one 
 References:
 
 - POSIX threads man pages: `pthread_mutex_lock(3)`, `pthread_cond_timedwait(3)`, `pthread_create(3)`, and also `gettimeofday(2)` and `usleep(3)`.
-- E. G. Coffman, M. J. Elphick, A. Shoshani, "System Deadlocks", ACM Computing Surveys, 1971 (the four deadlock conditions).
-- E. W. Dijkstra, "Hierarchical Ordering of Sequential Processes", Acta Informatica, 1971 (the dining philosophers problem and resource ordering).
-- C. L. Liu, J. W. Layland, "Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment", JACM, 1973 (earliest deadline first).
-- T. Cormen et al., *Introduction to Algorithms*, chapter on heapsort and priority queues (binary heap).
+- [Manual pages from Arch Linux packages](https://man.archlinux.org/)
 - Valgrind (memcheck, helgrind, drd) and ThreadSanitizer documentation.
 - The 42 Norm and the Codexion subject (version 1.5).
+- [Unix Threads in C - CodeVault](https://www.youtube.com/playlist?list=PLfqABt5AS4FmuQf70psXrsMLEDQXNkLq2)
+- [Operating Systems Theory - Core Dumped](https://www.youtube.com/playlist?list=PL9vTTBa7QaQPdvEuMTqS9McY-ieaweU8M)
+- [2.6.3 Heap - Heap Sort - Heapify - Priority Queues](https://www.youtube.com/watch?v=HqPJF2L5h9U)
+- [Reading 17: Concurrency](https://web.mit.edu/6.005/www/fa14/classes/17-concurrency/)
 
 How AI was used:
 

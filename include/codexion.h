@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:18:23 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/04 15:51:00 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/05 15:44:36 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -139,6 +139,9 @@ void					wait_wake(t_coder *c, long long snap, long long limit);
 void					wake_neighbour(t_sim *sim, int id);
 
 void					*coder_routine(void *arg);
+int						compile_phase(t_coder *c);
+int						timed_phase(t_coder *c, const char *msg, int ms);
+
 int						wait_start(t_sim *sim);
 void					open_gate(t_sim *sim);
 int						run_simulation(t_sim *sim);

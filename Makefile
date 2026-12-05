@@ -8,6 +8,7 @@ OBJ_DIR = obj
 SRCS = main.c \
        cleanup.c \
        coder.c \
+       coder_phases.c \
        dongle.c \
        dongle_utils.c \
        dongle_wait.c \

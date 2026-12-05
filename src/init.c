@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 20:01:06 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/04 00:24:11 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:17:23 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static int	init_one_coder(t_sim *sim, int i)
 {
 	t_coder *c;
 
-	c = sim->coders[i];
+	c = &sim->coders[i];
 	c->id = i + 1;
 	c->left = i;
 	c->right = (i + 1) % sim->params.n_coders;

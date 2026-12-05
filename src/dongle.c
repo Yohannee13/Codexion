@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:41:03 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/02 12:03:36 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:16:51 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ static void	take_both(t_sim *sim, t_coder *c)
 	if (c->first != c->second)
 	{
 		heap_pop(&sim->dongles[c->second].queue, &dummy);
-		sim->dongles[c->second].held = = 1;
+		sim->dongles[c->second].held = 1;
 	}
 }
 

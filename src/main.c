@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 10:00:00 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/04 13:58:44 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:16:17 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 int	main(int argc, char **argv)
 {
 	t_sim	sim;
+	int		ret;
 
 	memset((void *)&sim, 0, sizeof(t_sim));
 	if (parse_args(argc, argv, &sim.params) != 0)
@@ -24,7 +25,7 @@ int	main(int argc, char **argv)
 		print_error("initialization failed");
 		return (1);
 	}
-	ret = run_simulation(sim);
+	ret = run_simulation(&sim);
 	sim_cleanup(&sim);
 	if (ret != 0)
 	{

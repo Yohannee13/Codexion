@@ -6,13 +6,13 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 20:28:05 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/02 11:27:03 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:18:09 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-static int	destroy_dongles(t_sim *sim)
+static void	destroy_dongles(t_sim *sim)
 {
 	int	i;
 
@@ -28,7 +28,7 @@ static int	destroy_dongles(t_sim *sim)
 	sim->n_dongles_init = 0;
 }
 
-static int	destroy_coders(t_sim *sim)
+static void	destroy_coders(t_sim *sim)
 {
 	int	i;
 

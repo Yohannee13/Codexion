@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:00:22 by yoandria          #+#    #+#             */
-/*   Updated: 2026/11/30 14:41:47 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/05 13:17:44 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	heap_init(t_heap *h, int capacity)
 	h->capacity = 0;
 	if (capacity < 1)
 		return (-1);
-	h->data = malloc(sizeof(t_request) * capacity);
+	h->data = (t_request *)malloc(sizeof(t_request) * capacity);
 	if (!h->data)
 		return (-1);
 	h->capacity = capacity;

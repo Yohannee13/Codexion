@@ -7,20 +7,20 @@ OBJ_DIR = obj
 
 SRCS = main.c \
        cleanup.c \
-	   coder.c \
-	   dongle.c \
-	   dongle_utils.c \
-	   dongle_wait.c \
-	   errors.c \
-	   gate.c \
-	   heap.c \
-	   heap_utils.c \
-	   init.c \
-	   log.c \
-	   monitor.c \
+       coder.c \
+       dongle.c \
+       dongle_utils.c \
+       dongle_wait.c \
+       errors.c \
+       gate.c \
+       heap.c \
+       heap_utils.c \
+       init.c \
+       log.c \
+       monitor.c \
        parsing.c \
-	   run.c \
-	   time_utils.c \
+       run.c \
+       time_utils.c \
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 

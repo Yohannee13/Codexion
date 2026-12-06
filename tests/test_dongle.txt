@@ -1,0 +1,101 @@
+test_dongles.c:
+Each coder loops acquire, check, sleep, release.
+The test checks that no dongle has two owners and that no dongle is taken inside its cooldown.
+It also updates last_compile_start on acquire, as Stage 5 will, so EDF deadlines move.
+
+test_order.c:
+This is a deterministic order test with 3 coders.
+
+Coder 1 grabs dongles 0 and 1 and holds them for 100 ms.
+Coder 3 (dongles 2 and 0) enqueues at about 20 ms, and coder 2 (dongles 1 and 2) at about 40 ms.
+Both are blocked until coder 1 releases, and then they compete for dongle 2, so the heap decides who goes first.
+
+Commands
+
+Build, relink check, Norm
+
+sh
+make
+make
+norminette include src
+The second make must print Nothing to be done.
+Norminette must say OK! everywhere. If it reports INVALID_HEADER, regenerate the 42 header with your editor's tool (I typed the padding by hand). init.c is at exactly 5 functions, which is the limit.
+
+Test build (tests are built without -Werror, but read any warning, because it can point at a real bug)
+
+sh
+SRCS=$(ls src/*.c | grep -v '/main.c')
+cc -Wall -Wextra -pthread -Iinclude tests/test_dongles.c $SRCS -o /tmp/test_dongles
+cc -Wall -Wextra -pthread -Iinclude tests/test_order.c $SRCS -o /tmp/test_order
+
+Mutual exclusion and cooldown, 1 to 5 coders and 200 coders
+
+sh
+t() { timeout 60 /tmp/test_dongles "$@"; echo "exit=$?"; echo; }
+t 1 fifo 20 5 3
+t 2 fifo 50 5 3
+t 2 edf 50 5 3
+t 3 fifo 50 5 3
+t 3 edf 50 5 3
+t 4 edf 50 3 0
+t 5 fifo 50 3 10
+t 5 edf 50 3 10
+t 200 edf 10 1 2
+
+Each run should look like this (the n=3 fifo case shown):
+
+n=3 sched=fifo rounds=50 compile=5ms cooldown=3ms
+counts: 50 50 50
+mutual-exclusion violations: 0
+cooldown violations: 0
+exit=0
+
+What a wrong result means:
+
+exit=124 (timeout): a deadlock or a lost wake-up, since coders can't finish their rounds. Rerun it, and report it with the scenario.
+A non-zero violation count: two coders owned the same dongle, or a dongle was taken inside its cooldown.
+A count below rounds: a coder gave up early, which shouldn't happen without a stop.
+
+Order test (4 cases)
+
+sh
+/tmp/test_order fifo 0 0
+/tmp/test_order edf 0 100
+/tmp/test_order edf 100 0
+/tmp/test_order edf 50 50
+
+Expected, in order: first=3, first=2, first=3, first=2.
+
+fifo: coder 3 enqueued first, so it goes first.
+edf, the two middle cases: the arguments are each coder's last_compile_start offset in ms. The smaller one has the earlier deadline and wins, regardless of arrival.
+edf with a tie: the lowest id (2) wins.
+
+Run each many times to catch rare races:
+
+sh
+for i in $(seq 20); do /tmp/test_order edf 0 100; done | sort | uniq -c
+for i in $(seq 20); do /tmp/test_order fifo 0 0; done | sort | uniq -c
+
+Expect 20 first=2 and 20 first=3.
+
+100-run stress
+
+sh
+for i in $(seq 100); do timeout 60 /tmp/test_dongles 3 edf 20 2 1 >/dev/null || echo FAIL $i; done
+for i in $(seq 100); do timeout 60 /tmp/test_dongles 2 fifo 20 2 1 >/dev/null || echo FAIL $i; done
+
+Expect no output at all.
+
+Valgrind (it slows threads, so judge timing without it)
+
+sh
+V="valgrind --leak-check=full --show-leak-kinds=all --error-exitcode=42"
+$V ./codexion 5 800 200 200 200 3 0 fifo
+$V ./codexion 1 800 200 200 200 3 0 edf
+$V ./codexion 200 800 200 200 200 3 0 fifo
+$V /tmp/test_dongles 1 fifo 5 3 2
+$V /tmp/test_dongles 2 edf 10 3 2
+$V /tmp/test_dongles 3 fifo 10 3 2
+$V /tmp/test_order edf 0 100
+
+Each should end with All heap blocks were freed -- no leaks are possible and ERROR SUMMARY: 0 errors. The first three runs must also exit with 0.

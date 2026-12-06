@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:07:16 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/01 21:35:34 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/06 16:36:27 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,8 @@ static int	is_front(t_dongle *d, int id)
 
 int	can_take(t_sim *sim, t_coder *c, long long now)
 {
-	t_dongle *a;
-	t_dongle *b;
+	t_dongle	*a;
+	t_dongle	*b;
 
 	a = &sim->dongles[c->first];
 	b = &sim->dongles[c->second];

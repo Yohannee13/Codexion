@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 00:29:33 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/05 15:43:24 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/06 16:35:59 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ static void	coder_loop(t_coder *c)
 
 void	*coder_routine(void *arg)
 {
-	t_coder *c;
+	t_coder	*c;
 
 	c = (t_coder *)arg;
 	if (wait_start(c->sim) != 0)

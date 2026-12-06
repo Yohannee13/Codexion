@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 20:01:06 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/05 12:17:23 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/06 16:36:44 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static int	init_one_dongle(t_dongle *d)
 
 static int	init_dongles(t_sim *sim)
 {
-	int i;
+	int	i;
 
 	sim->dongles = (t_dongle *)malloc(sizeof(t_dongle) * sim->params.n_coders);
 	if (!sim->dongles)
@@ -46,7 +46,7 @@ static int	init_dongles(t_sim *sim)
 
 static int	init_one_coder(t_sim *sim, int i)
 {
-	t_coder *c;
+	t_coder	*c;
 
 	c = &sim->coders[i];
 	c->id = i + 1;

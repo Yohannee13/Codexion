@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 15:43:39 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/05 15:44:04 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/06 16:36:12 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int	compile_phase(t_coder *c)
 
 int	timed_phase(t_coder *c, const char *msg, int ms)
 {
-	int stopped;
+	int	stopped;
 
 	log_event(c->sim, c->id, msg);
 	stopped = sleep_until(c->sim, now_us() + (long long)ms * 1000);

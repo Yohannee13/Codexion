@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:16:07 by yoandria          #+#    #+#             */
-/*   Updated: 2026/11/30 14:37:15 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/06 16:36:41 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ void	sift_up(t_heap *h, int i)
 
 void	sift_down(t_heap *h, int i)
 {
-	int smallest;
+	int	smallest;
 	int	child;
 
 	while (1)

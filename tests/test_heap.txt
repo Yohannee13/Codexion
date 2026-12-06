@@ -1,0 +1,43 @@
+The test pushes and pops randomly and compares every pop against a naive linear scan for the minimum (key, id).
+That makes it independent of the heap logic it checks.
+
+1) Functional test
+
+sh
+cc -Wall -Wextra -Werror -Iinclude tests/test_heap.c src/heap.c src/heap_utils.c -o /tmp/test_heap
+/tmp/test_heap
+echo "exit=$?"
+
+Expected output:
+
+edge cases: OK
+cap=2 fifo-like keys: OK
+cap=2 edf-like keys: OK
+cap=3 fifo-like keys: OK
+cap=3 edf-like keys: OK
+cap=16 fifo-like keys: OK
+cap=16 edf-like keys: OK
+cap=1000 fifo-like keys: OK
+cap=1000 edf-like keys: OK
+ALL OK
+exit=0
+
+2) Run other random seeds too:
+
+sh
+for s in 1 2 3 4 5 6 7 8 9 10; do /tmp/test_heap $s | tail -1; done
+
+Expect ten lines of ALL OK.
+
+Memory and UB check (a testing-only build, not for submission)
+
+sh
+cc -g -fsanitize=address,undefined -Iinclude tests/test_heap.c src/heap.c src/heap_utils.c -o /tmp/test_heap_asan
+/tmp/test_heap_asan | tail -1
+
+Expect ALL OK and no sanitizer report. A leak report from heap_destroy or an out-of-bounds report from sift_down would mean an indexing bug. Optionally, valgrind --leak-check=full /tmp/test_heap on the plain build should print All heap blocks were freed.
+
+What each failure means:
+
+edge cases: FAIL: one of the empty, full, tie-order or zero-capacity rules is wrong.
+A mismatch in the random runs means a sift bug. With cap=2 that points at the basic push and pop path. With cap=1000 it points at sift_down choosing the wrong child.

@@ -1,0 +1,43 @@
+1) Log test, no stop (8 threads, 20000 lines each)
+
+sh
+cc -Wall -Wextra -Werror -pthread -Iinclude tests/test_log.c src/time_utils.c src/log.c -o /tmp/test_log
+/tmp/test_log 8 20000 > /tmp/log_out.txt
+wc -l < /tmp/log_out.txt
+grep -vcE '^[0-9]+ [0-9]+ is compiling$' /tmp/log_out.txt
+awk '{ if ($1 < p) bad++; p = $1 } END { print bad + 0 }' /tmp/log_out.txt
+awk '{ print $2 }' /tmp/log_out.txt | sort -n | uniq -c
+
+Expected, in order:
+
+160000 lines.
+0 malformed lines. Any non-zero count means mixed or broken lines.
+0 timestamp decreases.
+Eight rows, ids 1 to 8, each with count 20000.
+
+2) Log test, with stop (checks that nothing prints after stop)
+
+sh
+/tmp/test_log 8 200000 stop > /tmp/log_out2.txt
+grep -c '^STOPPED$' /tmp/log_out2.txt
+grep -vcE '^[0-9]+ [0-9]+ is compiling$|^STOPPED$' /tmp/log_out2.txt
+awk '/^STOPPED$/ { f = 1; next } f { bad++ } END { print bad + 0 }' /tmp/log_out2.txt
+wc -l < /tmp/log_out2.txt
+
+Expected, in order:
+
+1.
+0.
+0. A non-zero value means a line printed after stop, so the check-stop-then-print is not atomic.
+A number below 1600001. That proves the stop fired mid-run and threads then stayed silent. If it prints 1600001, the stopper fired too late (a very fast machine). Raise the line count and rerun.
+
+3) Sleep test
+
+sh
+cc -Wall -Wextra -Werror -pthread -Iinclude tests/test_sleep.c src/time_utils.c src/log.c -o /tmp/test_sleep
+/tmp/test_sleep
+
+Expected:
+
+First line: about 100000 to 100500 µs, returned=0.
+Second line: about 20000 to 21500 µs, returned=1.

@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:51:15 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/05 13:03:19 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/06 12:00:28 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	parse_int(const char *str, int *out)
 	long long	value;
 	int			i;
 
-	if (!str || !str[0])
+	if (!str || str[0] == '\0')
 		return (-1);
 	value = 0;
 	i = 0;

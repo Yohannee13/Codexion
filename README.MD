@@ -146,5 +146,5 @@ Communication between coders and the monitor:
 - Time uses `gettimeofday` in microseconds, and printed timestamps are in milliseconds. `pthread_cond_timedwait` takes an absolute time on the realtime clock, so one realtime source is used everywhere.
 - A compile is counted when it finishes. After reaching the required count, a coder keeps running until the simulation ends so it does not starve its neighbours. If completion and a burnout are found in the same monitor scan, completion wins.
 - With `fifo`, two requests in the same microsecond are ordered by coder id.
-- The waiting rule can leave dongles idle: a coder blocked at one dongle also blocks the next waiter of the other dongle, so fewer coders compile in parallel than in a perfect schedule.
+- The waiting rule can leave dongles idle: a coder blocked at one dongle also blocks the next waiter of the other dongle, so fewer coders compile in parallel than in a perfect schedule. To make it up, we launch threads per waves, priority to coders with odd indexes.
 - The 10 ms bound on the burnout line depends on the OS scheduler and the machine load.

@@ -6,7 +6,7 @@
 /*   By: yoandria <yoandria@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 00:29:33 by yoandria          #+#    #+#             */
-/*   Updated: 2026/12/06 16:35:59 by yoandria         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:19:57 by yoandria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,12 +32,35 @@ static void	solo_routine(t_coder *c)
 		usleep(SLICE_US);
 }
 
+static int	start_delay(t_coder *c)
+{
+	t_params	*p;
+	long long	origin;
+	int			slot;
+	int			stopped;
+
+	p = &c->sim->params;
+	slot = 2;
+	if (c->id % 2 == 0)
+		slot = 1;
+	else if (c->id < p->n_coders)
+		slot = 0;
+	pthread_mutex_lock(&c->mtx);
+	origin = c->last_compile_start;
+	pthread_mutex_unlock(&c->mtx);
+	origin += slot * (long long)p->compile_ms * 1000;
+	stopped = sleep_until(c->sim, origin);
+	return (stopped);
+}
+
 static void	coder_loop(t_coder *c)
 {
 	t_params	*p;
 	int			status;
 
 	p = &c->sim->params;
+	if (start_delay(c))
+		return ;
 	status = dongle_acquire(c->sim, c);
 	while (status == 0)
 	{

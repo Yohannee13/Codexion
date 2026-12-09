@@ -18,13 +18,20 @@ Main features:
 
 ## Instructions
 
-Requirements: Linux, `cc`, `make`, and the pthread library.
+Requirements: `Linux distribution` (e.g: "Ubuntu 22.04.5 LTS"), `C compiler` (e.g: "gcc", "clang", ...), `make`, and the pthread library.
 
 ```sh
 make          # builds ./codexion with cc -Wall -Wextra -Werror -pthread
 make clean    # removes the object files
 make fclean   # removes the object files and the binary
 make re       # fclean, then all
+```
+
+Installation: 
+
+```sh
+git clone git@github.com:Yohannee13/Codexion.git <folder_name>
+cd folder_name
 ```
 
 Usage:
